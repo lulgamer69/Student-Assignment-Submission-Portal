@@ -51,13 +51,19 @@ export default function CreateAssignment() {
     setLoading(true);
 
     try {
-      const res = await fetch('https://student-assignment-submission-portal.onrender.com/api/assignments', {
+      const res = await fetch('https://student-assignment-submission-portal.onrender.com/api/assignments/create', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${localStorage.getItem('token')}`
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          title: formData.title,
+          description: formData.description,
+          subject: formData.subject,
+          deadline: formData.deadline,
+          totalMarks: formData.maxMarks
+        })
       });
 
       if (res.ok) {
